@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Panel 2024</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #336633 0%, #2d5a2d 100%);
+            color: white;
+            padding: 2rem 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 600px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.7);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 2rem 1rem;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2d5a2d;
+        }
+
+        .category-title::before {
+            content: '';
+            width: 4px;
+            height: 2rem;
+            background: #FFB500;
+            border-radius: 4px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 4px solid #336633;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(51, 102, 51, 0.15);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #2d5a2d;
+            display: flex;
+            align-items: start;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .card-url {
+            font-size: 0.875rem;
+            color: #666;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .external-icon {
+            flex-shrink: 0;
+            width: 16px;
+            height: 16px;
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover .external-icon {
+            opacity: 1;
+            color: #336633;
+        }
+
+        /* Status Indicator */
+        .status-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .status-online {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .status-offline {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .status-checking {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .status-unknown {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .status-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .status-checking .status-icon {
+            animation: spin 1s linear infinite;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+            text-align: center;
+            color: #666;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #666;
+            font-size: 1.25rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>IT Panel 2024</h1>
+            <div class="search-box">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput"
+                    placeholder="Buscar sistemas, ferramentas, serviços..."
+                    autocomplete="off"
+                >
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container" id="contentContainer">
+            <!-- Content will be generated by JavaScript -->
+        </div>
+        <div class="container no-results hidden" id="noResults">
+            Nenhum resultado encontrado
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Catálogo ITSM - IT Panel 2024</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Data
+        const menuData = [
+  {
+    title: "infra",
+    items: [
+      { name: "Portal VPN DC SP", url: "https://web.redecnt.tv.br/remote/login?lang=en" },
+      { name: "VPN CWB 189.4.2.53", url: "https://189.4.2.53" },
+      { name: "VPN CWB 189.4.4.24", url: "https://189.4.4.24" },
+      { name: "Lucid Chart", url: "https://lucid.app/" },
+      { name: "Licenciamento eOpen", url: "https://eopen.microsoft.com/" },
+      { name: "MS Teams Softsell", url: "https://teams.microsoft.com/" },
+      { name: "GLPI Verdana", url: "https://glpi-verdana.redecnt.com.br/" },
+      { name: "GLPI Legado", url: "https://glpi-legado.redecnt.com.br/" },
+      { name: "MyGlue", url: "https://www.myglue.com/" },
+      { name: "Trello", url: "https://trello.com/" },
+      { name: "Arion / Anews Jornalismo", url: "https://arion.redecnt.com.br/" },
+      { name: "Reuters - News", url: "https://www.reuters.com/" }
+    ]
+  },
+  {
+    title: "desativadas",
+    items: [
+      { name: "Lansweeper", url: "https://lansweeper.redecnt.com.br/" },
+      { name: "Lansweeper EOL", url: "https://lansweeper-eol.redecnt.com.br/" },
+      { name: "Plesk Host interno", url: "https://plesk.redecnt.com.br/" },
+      { name: "WP Interno (sem uso)", url: "https://wp-interno.redecnt.com.br/" }
+    ]
+  },
+  {
+    title: "Sites e projetos web - ferramentas",
+    items: [
+      { name: "Bitbucket", url: "https://bitbucket.org/" },
+      { name: "Canva", url: "https://www.canva.com/" },
+      { name: "Envato", url: "https://envato.com/" },
+      { name: "Adobe XD", url: "https://www.adobe.com/products/xd.html" },
+      { name: "Adobe Jornalismo", url: "https://www.adobe.com/" }
+    ]
+  },
+  {
+    title: "Sites portal.redecnt.com e redecnt.com",
+    items: [
+      { name: "Linode", url: "https://cloud.linode.com/" },
+      { name: "Godaddy", url: "https://www.godaddy.com/" },
+      { name: "RegistroBR", url: "https://registro.br/" },
+      { name: "WP Hostinger", url: "https://www.hostinger.com.br/" },
+      { name: "Propag DNS", url: "https://www.whatsmydns.net/" }
+    ]
+  },
+  {
+    title: "Ambientes Cloud",
+    items: [
+      { name: "ORACLE CLOUD", url: "https://cloud.oracle.com/" },
+      { name: "AWS", url: "https://aws.amazon.com/" },
+      { name: "Linode", url: "https://cloud.linode.com/" },
+      { name: "Azure", url: "https://portal.azure.com/" }
+    ]
+  },
+  {
+    title: "Mobile",
+    items: [
+      { name: "Maas360 IBM", url: "https://www.ibm.com/maas360" }
+    ]
+  },
+  {
+    title: "FTP Oracle Cloud",
+    items: [
+      { name: "FTP Manager OCI (Oracle Cloud)", url: "https://cloud.oracle.com/storage/object-storage" },
+      { name: "FTP acesso Cliente (browser)", url: "https://ftp.redecnt.com.br/" }
+    ]
+  },
+  {
+    title: "Extra",
+    items: [
+      { name: "CNT GOV", url: "https://www.cnt.org.br/" },
+      { name: "Acesso ao CIEE - Portal do Estágio", url: "https://www.ciee.org.br/" }
+    ]
+  },
+  {
+    title: "Modelagem",
+    items: [
+      { name: "Envato", url: "https://envato.com/" },
+      { name: "Mock Flow", url: "https://www.mockflow.com/" },
+      { name: "Canva", url: "https://www.canva.com/" },
+      { name: "Figma", url: "https://www.figma.com/" }
+    ]
+  },
+  {
+    title: "Ambiente de Desenvolvimento",
+    items: [
+      { name: "Github", url: "https://github.com/" },
+      { name: "Docker", url: "https://www.docker.com/" },
+      { name: "Bitbucket", url: "https://bitbucket.org/" }
+    ]
+  },
+  {
+    title: "Ambiente de Desenvolvimento apps",
+    items: [
+      { name: "Google Play APP", url: "https://play.google.com/console/" },
+      { name: "Android Developer", url: "https://developer.android.com/" },
+      { name: "Apple Developer", url: "https://developer.apple.com/" },
+      { name: "Glide Site", url: "https://www.glideapps.com/" }
+    ]
+  },
+  {
+    title: "Nota fiscal eletrônica modelo 62 Telecomunicações",
+    items: [
+      { name: "Validação NFCom modelo 62", url: "https://www.nfcom.fazenda.gov.br/" }
+    ]
+  },
+  {
+    title: "cloud IBM - servidor FTP",
+    items: [
+      { name: "IBM Cloud - FTP", url: "https://cloud.ibm.com/" }
+    ]
+  },
+  {
+    title: "Sophos",
+    items: [
+      { name: "Sophos Manager", url: "https://cloud.sophos.com/" }
+    ]
+  },
+  {
+    title: "Faturas",
+    items: [
+      { name: "Faturas Embratel", url: "https://www.embratel.com.br/faturas" }
+    ]
+  },
+  {
+    title: "Gestão de contratos Starlink",
+    items: [
+      { name: "Lista de contratos", url: "https://contratos-starlink.redecnt.com.br/" },
+      { name: "Site Starlink", url: "https://www.starlink.com/" }
+    ]
+  },
+  {
+    title: "Encoders Streaming CNT Play",
+    items: [
+      { name: "NVS33 Curitiba", url: "https://nvs33-cwb.redecnt.com.br/" },
+      { name: "NVS25 Americana (R)", url: "https://nvs25-americana.redecnt.com.br/" },
+      { name: "NVS25 Salvador (R)", url: "https://nvs25-salvador.redecnt.com.br/" },
+      { name: "NVS25 Caxias (R)", url: "https://nvs25-caxias.redecnt.com.br/" },
+      { name: "NVS25 Belém", url: "https://nvs25-belem.redecnt.com.br/" },
+      { name: "NVS33 R Branco", url: "https://nvs33-riobranco.redecnt.com.br/" },
+      { name: "NVS25 Cuiabá", url: "https://nvs25-cuiaba.redecnt.com.br/" },
+      { name: "NVS33 Manaus", url: "https://nvs33-manaus.redecnt.com.br/" },
+      { name: "NVS25 Londrina", url: "https://nvs25-londrina.redecnt.com.br/" },
+      { name: "NVS25 Rio", url: "https://nvs25-rio.redecnt.com.br/" }
+    ]
+  },
+  {
+    title: "Streaming CDN 2023",
+    items: [
+      { name: "SPALLA CDN PAINEL", url: "https://cdn.spalla.com.br/" },
+      { name: "SPALLA CDN - Doc", url: "https://docs.spalla.com.br/" },
+      { name: "Monitor Cloudflare", url: "https://dash.cloudflare.com/" }
+    ]
+  },
+  {
+    title: "Encoders para testes de streaming",
+    items: [
+      { name: "AJA HELO PLUS", url: "https://aja-helo.redecnt.com.br/" },
+      { name: "DATAVIDEO TESTE1", url: "https://datavideo-1.redecnt.com.br/" },
+      { name: "DATAVIDEO TESTE2", url: "https://datavideo-2.redecnt.com.br/" }
+    ]
+  },
+  {
+    title: "CNT Play Servidores",
+    items: [
+      { name: "Azure CNT Play", url: "https://portal.azure.com/" },
+      { name: "QR Code Generator", url: "https://qr-generator.redecnt.com.br/" }
+    ]
+  },
+  {
+    title: "CNT Play Servidor Backoffice (Operacional IURD)",
+    items: [
+      { name: "Backoffice PROD", url: "https://backoffice.cntplay.com.br/" },
+      { name: "Backoffice STATUS", url: "https://status.backoffice.cntplay.com.br/" },
+      { name: "Backoffice Homologação", url: "https://homolog.backoffice.cntplay.com.br/" },
+      { name: "Glide Site", url: "https://www.glideapps.com/" },
+      { name: "Operacional Prod", url: "https://operacional.cntplay.com.br/" },
+      { name: "Operacional HOMOLG", url: "https://homolog.operacional.cntplay.com.br/" }
+    ]
+  },
+  {
+    title: "CNT Play Lojas Aplicativos",
+    items: [
+      { name: "Apple Developer", url: "https://developer.apple.com/" },
+      { name: "Android Developer", url: "https://developer.android.com/" }
+    ]
+  },
+  {
+    title: "firewalls",
+    items: [
+      { name: "FW AMC", url: "https://fw-amc.redecnt.com.br/" },
+      { name: "FW CAX", url: "https://fw-cax.redecnt.com.br/" },
+      { name: "FW CWB", url: "https://fw-cwb.redecnt.com.br/" },
+      { name: "FW LDA", url: "https://fw-lda.redecnt.com.br/" },
+      { name: "FW RJO", url: "https://fw-rjo.redecnt.com.br/" },
+      { name: "FW SSA2 IRDEB", url: "https://fw-ssa2.redecnt.com.br/" },
+      { name: "FW DC EMBRATEL", url: "https://fw-dc-embratel.redecnt.com.br/" },
+      { name: "FW SP Consolação", url: "https://fw-sp-consolacao.redecnt.com.br/" },
+      { name: "ITSM Embratel", url: "https://itsm.embratel.com.br/" }
+    ]
+  },
+  {
+    title: "ipsec",
+    items: [
+      { name: "IPSEC Cuiabá", url: "https://ipsec-cuiaba.redecnt.com.br/" },
+      { name: "IPSEC Manaus", url: "https://ipsec-manaus.redecnt.com.br/" },
+      { name: "IPSEC Belém", url: "https://ipsec-belem.redecnt.com.br/" },
+      { name: "IPSEC Recife", url: "https://ipsec-recife.redecnt.com.br/" },
+      { name: "IPSEC Rio Branco", url: "https://ipsec-riobranco.redecnt.com.br/" },
+      { name: "Resid Rodrigo", url: "https://resid-rodrigo.redecnt.com.br/" },
+      { name: "Barco Rodrigo", url: "https://barco-rodrigo.redecnt.com.br/" }
+    ]
+  },
+  {
+    title: "WiFi",
+    items: [
+      { name: "Unifi Corporativo", url: "https://unifi-corp.redecnt.com.br/" },
+      { name: "Unifi Externo", url: "https://unifi-ext.redecnt.com.br/" }
+    ]
+  },
+  {
+    title: "Embratel",
+    items: [
+      { name: "Portal Embratel", url: "https://www.embratel.com.br/" },
+      { name: "Embratel Cloud", url: "https://cloud.embratel.com.br/" },
+      { name: "Locação Embratel", url: "https://locacao.embratel.com.br/" },
+      { name: "MDM e Anti-DDOS", url: "https://mdm.embratel.com.br/" },
+      { name: "Business Security", url: "mailto:bsec-helpdesk@embratel.net.br" },
+      { name: "Claro/Opera 360", url: "https://opera360.claro.com.br/" },
+      { name: "Claro Conta", url: "https://conta.claro.com.br/" }
+    ]
+  },
+  {
+    title: "Claro mobile",
+    items: [
+      { name: "Claro/Opera 360", url: "https://opera360.claro.com.br/" },
+      { name: "UX Simpress", url: "https://simpress.redecnt.com.br/" },
+      { name: "WP Hostinger", url: "https://www.hostinger.com.br/" },
+      { name: "news.redecnt.com.br", url: "https://news.redecnt.com.br/" },
+      { name: "Editor redecnt.com.br", url: "https://editor.redecnt.com.br/" }
+    ]
+  }
+]
+
+        // Status checking system
+        const urlStatusCache = new Map();
+
+        function checkUrlStatus(url) {
+            if (urlStatusCache.has(url)) {
+                return urlStatusCache.get(url);
+            }
+
+            try {
+                const urlObj = new URL(url);
+                const hostname = urlObj.hostname;
+
+                // IPs privados ou localhost
+                if (
+                    hostname.startsWith('192.168.') ||
+                    hostname.startsWith('10.') ||
+                    hostname.startsWith('172.') ||
+                    hostname.startsWith('189.') ||
+                    hostname === 'localhost' ||
+                    hostname === '127.0.0.1'
+                ) {
+                    urlStatusCache.set(url, 'unknown');
+                    return 'unknown';
+                }
+
+                // URLs internas da empresa
+                if (hostname.includes('redecnt.com.br') || hostname.includes('cntplay.com.br')) {
+                    urlStatusCache.set(url, 'unknown');
+                    return 'unknown';
+                }
+
+                // Serviços públicos conhecidos
+                const publicServices = [
+                    'microsoft.com', 'azure.com', 'aws.amazon.com', 'google.com',
+                    'github.com', 'bitbucket.org', 'canva.com', 'figma.com',
+                    'trello.com', 'oracle.com', 'ibm.com', 'cloudflare.com',
+                    'adobe.com', 'lucid.app', 'glideapps.com', 'developer.android.com',
+                    'developer.apple.com', 'play.google.com', 'reuters.com',
+                    'envato.com', 'mockflow.com', 'docker.com', 'linode.com',
+                    'godaddy.com', 'registro.br', 'hostinger.com', 'whatsmydns.net',
+                    'cnt.org.br', 'ciee.org.br', 'fazenda.gov.br', 'sophos.com',
+                    'embratel.com.br', 'claro.com.br', 'starlink.com', 'myglue.com'
+                ];
+
+                const isPublicService = publicServices.some(service => hostname.includes(service));
+                const status = isPublicService ? 'online' : 'unknown';
+                urlStatusCache.set(url, status);
+                return status;
+            } catch (error) {
+                urlStatusCache.set(url, 'offline');
+                return 'offline';
+            }
+        }
+
+        function getStatusHTML(status) {
+            const icons = {
+                online: '<svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
+                offline: '<svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>',
+                checking: '<svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>',
+                unknown: '<svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
+            };
+
+            const labels = {
+                online: 'Online',
+                offline: 'Offline',
+                checking: 'Verificando',
+                unknown: 'Desconhecido'
+            };
+
+            return `<div class="status-indicator status-${status}">${icons[status]}<span>${labels[status]}</span></div>`;
+        }
+
+        // Render content
+        function renderContent(data) {
+            const container = document.getElementById('contentContainer');
+            const noResults = document.getElementById('noResults');
+            
+            if (data.length === 0) {
+                container.classList.add('hidden');
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            container.classList.remove('hidden');
+            noResults.classList.add('hidden');
+            
+            container.innerHTML = data.map(category => `
+                <section class="category-section">
+                    <h2 class="category-title">${category.title}</h2>
+                    <div class="cards-grid">
+                        ${category.items.map(item => {
+                            const hostname = new URL(item.url).hostname;
+                            return `
+                                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="card">
+                                    <div class="card-title">
+                                        <span>${item.name}</span>
+                                        <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                            <polyline points="15 3 21 3 21 9"></polyline>
+                                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="card-url">${hostname}</div>
+                                    ${getStatusHTML(checkUrlStatus(item.url))}
+                                </a>
+                            `;
+                        }).join('')}
+                    </div>
+                </section>
+            `).join('');
+        }
+
+        // Search functionality
+        function filterData(query) {
+            if (!query.trim()) {
+                return menuData;
+            }
+            
+            const lowerQuery = query.toLowerCase();
+            return menuData
+                .map(category => ({
+                    ...category,
+                    items: category.items.filter(item =>
+                        item.name.toLowerCase().includes(lowerQuery) ||
+                        category.title.toLowerCase().includes(lowerQuery)
+                    )
+                }))
+                .filter(category => category.items.length > 0);
+        }
+
+        // Initialize
+        renderContent(menuData);
+
+        // Search input handler
+        const searchInput = document.getElementById('searchInput');
+        searchInput.addEventListener('input', (e) => {
+            const filtered = filterData(e.target.value);
+            renderContent(filtered);
+        });
+    </script>
+</body>
+</html>
